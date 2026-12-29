@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Hunt Guide</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fb; color: #1d2430; }
+  header { background: #1f4e9c; color: #fff; padding: 32px 24px; text-align: center; }
+  header h1 { margin: 0 0 8px; font-size: 2rem; }
+  header p { margin: 0; opacity: .9; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px; }
+  section { background: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { margin-top: 0; color: #1f4e9c; }
+  .flow { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; justify-content: center; }
+  .step { flex: 1 1 150px; background: #eaf1fb; border: 2px solid #1f4e9c; border-radius: 10px; padding: 14px; text-align: center; }
+  .step b { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+  .step.you { background: #fff4e0; border-color: #d98200; }
+  .arrow { align-self: center; font-size: 1.5rem; color: #1f4e9c; }
+  ol li, ul li { margin-bottom: 8px; line-height: 1.5; }
+  code, pre { background: #f0f2f6; border-radius: 6px; }
+  pre { padding: 12px; overflow-x: auto; }
+  .warn { background: #fdecea; border-left: 4px solid #c0392b; padding: 12px 16px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Hunt Guide</h1>
+  <p>Find jobs that fit, find people who can refer you, and prepare your application. You click Submit.</p>
+</header>
+<main>
+
+<section>
+  <h2>What it does</h2>
+  <div class="flow">
+    <div class="step"><b>1. Find</b>New jobs from LinkedIn, Google Jobs and company boards</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>2. Filter</b>Removes bad matches</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>3. Referrers</b>Finds people who can refer you</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>4. Prepare</b>Resume PDF, referral note, pre-filled form</div>
+    <div class="arrow">&rarr;</div>
+    <div class="step you"><b>5. You</b>Review and click Submit</div>
+  </div>
+</section>
+
+<section>
+  <h2>Before you start</h2>
+  <ul>
+    <li>Your <b>resume</b> (file or text)</li>
+    <li>A <b>Monid account</b> and API key: sign up at monid.ai, create a key at app.monid.ai. New accounts get $1 free credit.</li>
+    <li><b>Python 3.9+</b> and <b>Node.js</b></li>
+    <li><b>Chrome, Chromium or Edge</b> (turns your resume into a PDF)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Setup</h2>
+  <p>Run these in a terminal:</p>
+<pre>git clone https://github.com/goodnight000/warm-apply
+npm install -g @monid-ai/cli@latest
+monid keys add -k YOUR_KEY -l main
+monid whoami</pre>
+  <p>Replace <code>YOUR_KEY</code> with your key. Never share it in chat or in a public repo.</p>
+</section>
+
+<section>
+  <h2>Use it</h2>
+  <ol>
+    <li><b>Describe yourself</b> in three files: <code>profile.md</code> (work history and skills), <code>answers.json</code> (contact and work authorization), <code>config.json</code> (titles, cities, skills).</li>
+    <li><b>Run a search:</b> <code>python jobhunt.py run</code></li>
+    <li><b>Review</b> the inbox page, open the job links, and send your referral note yourself.</li>
+    <li><b>Check spend:</b> <code>python jobhunt.py spend</code></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Safety rules</h2>
+  <div class="warn">
+    <ul>
+      <li>The tool <b>never</b> clicks Submit or sends an email for you.</li>
+      <li>It doesn't use LinkedIn Easy Apply or Indeed Apply.</li>
+      <li>It caps spend at about $1.00 per run and $1.50 per day.</li>
+      <li>Keep your resume, answers and key <b>out of any public repo</b>.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
